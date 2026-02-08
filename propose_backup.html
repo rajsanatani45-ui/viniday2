@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Propose Day 💍 | Will You Be Mine Forever?</title>
+    <meta name="description" content="A special Propose Day message just for you">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@400;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Audio Element -->
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.jsdelivr.net/gh/manthanank/musics@main/I%20Love%20You.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Control Button -->
+    <button class="music-control" id="musicControl" aria-label="Play/Pause Music">
+        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
+        </svg>
+    </button>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">
+                <span class="title-text">Happy Propose Day</span>
+                <span class="ring-emoji">💍</span>
+            </h1>
+            <p class="subtitle">I have something special to ask you...</p>
+        </header>
+
+        <!-- Cards Grid -->
+        <div class="cards-grid">
+            <!-- Card 1: Romantic Shayari -->
+            <div class="card shayari-card" data-card="1">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">💖</div>
+                        <h3>A Message</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="shayari">
+                            तुम्हारे बिना जिंदगी अधूरी सी लगती है,<br>
+                            हर खुशी, हर पल तुम्हारे साथ चाहिए।<br>
+                            <span class="highlight">Will you be mine?</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Love Quote -->
+            <div class="card quote-card" data-card="2">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">💝</div>
+                        <h3>My Heart Says</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="quote">
+                            "From the moment you entered my life,<br>
+                            everything became more beautiful.<br><br>
+                            <span class="highlight">Will you be mine forever? 💕</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Beautiful Shayari -->
+            <div class="card romantic-card" data-card="4">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">🌹</div>
+                        <h3>For You</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="romantic">
+                            तुम्हारी मुस्कान में मेरी दुनिया बसी है,<br>
+                            तुम्हारे प्यार में मेरी जन्नत है।<br>
+                            <span class="highlight">You are my everything 💫</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Promise -->
+            <div class="card promise-card" data-card="3">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">💗</div>
+                        <h3>My Promise</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="promise">
+                            तुम्हारे साथ हर सुबह को खास बनाऊंगा,<br>
+                            हर शाम को यादगार।<br>
+                            हमेशा तुम्हें खुश रखने की कोशिश करूंगा।<br><br>
+                            <span class="highlight">Forever & Always 💞</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Secret Proposal Card -->
+            <div class="card secret-card" data-card="secret">
+                <div class="card-inner">
+                    <div class="card-front special-front">
+                        <div class="secret-icon">🔐</div>
+                        <h3 class="secret-title">Secret Proposal</h3>
+                        <p class="card-hint glow">Click for something special...</p>
+                        <div class="sparkles"></div>
+                    </div>
+                    <div class="card-back secret-back">
+                        <div class="proposal-content">
+                            <h2 class="special-ring-title">for my vini 💍</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Together Forever -->
+            <div class="card forever-card" data-card="5">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-icon">💑</div>
+                        <h3>Us Together</h3>
+                        <p class="card-hint">Click to reveal</p>
+                    </div>
+                    <div class="card-back">
+                        <p class="together">
+                            "Every love story is beautiful,<br>
+                            but ours is my favorite."<br><br>
+                            <span class="highlight">Let's write our forever together 📖💕</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Message -->
+        <footer class="footer">
+            <p class="footer-text">Made with 💖 for the most special person</p>
+        </footer>
+    </div>
+
+    <!-- Particle Effect Container -->
+    <canvas id="particleCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

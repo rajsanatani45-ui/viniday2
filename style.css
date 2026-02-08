@@ -1,0 +1,882 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-pink: #ff6b9d;
+    --primary-purple: #c44569;
+    --accent-red: #e74c3c;
+    --accent-gold: #f39c12;
+    --light-pink: #ffc2d4;
+    --dark-pink: #ee5a6f;
+    --bg-gradient-1: #ee9ca7;
+    --bg-gradient-2: #ffdde1;
+    --glass-white: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --text-dark: #2c3e50;
+    --text-light: #ffffff;
+    --shadow-color: rgba(238, 156, 167, 0.5);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #ffd89b 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0;
+    animation: floatUp 8s ease-in infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Music Control Button */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 32px rgba(255, 107, 157, 0.3);
+}
+
+.music-control:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 12px 40px rgba(255, 107, 157, 0.5);
+}
+
+.music-control svg {
+    width: 24px;
+    height: 24px;
+}
+
+.music-control .pause-icon {
+    display: none;
+}
+
+.music-control.playing .play-icon {
+    display: none;
+}
+
+.music-control.playing .pause-icon {
+    display: block;
+}
+
+.music-control.playing {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 8px 32px rgba(255, 107, 157, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 8px 32px rgba(255, 107, 157, 0.7);
+    }
+}
+
+/* Container */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeInDown 1s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.ring-emoji {
+    font-size: clamp(3rem, 8vw, 5rem);
+    animation: rotate360 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes rotate360 {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(-15deg) scale(1.1);
+    }
+
+    75% {
+        transform: rotate(15deg) scale(1.1);
+    }
+}
+
+.subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: white;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Card Styles */
+.card {
+    perspective: 1000px;
+    height: 350px;
+    cursor: pointer;
+    animation: fadeInUp 1s ease forwards;
+    opacity: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.card.flipped {
+    z-index: 1;
+}
+
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+.card:nth-child(6) {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 25px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.card-front {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.3), rgba(199, 69, 105, 0.3));
+}
+
+.card:not(.flipped):hover .card-front {
+    box-shadow: 0 20px 60px rgba(255, 107, 157, 0.4);
+}
+
+.card-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.card-front h3 {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 15px;
+    font-weight: 600;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.card-hint {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+}
+
+/* Card Back Content */
+.shayari,
+.quote,
+.promise,
+.romantic,
+.together {
+    font-size: 1.1rem;
+    color: white;
+    text-align: center;
+    line-height: 1.8;
+    font-weight: 300;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.highlight {
+    display: block;
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #ffd700;
+    text-shadow: 0 3px 15px rgba(255, 215, 0, 0.5);
+}
+
+/* Secret Card Special Styling */
+.secret-card .card-front {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 107, 157, 0.3));
+    border: 2px solid rgba(255, 215, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.secret-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+
+    0%,
+    100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+        filter: brightness(1.3);
+    }
+}
+
+.secret-title {
+    font-size: 2rem !important;
+    background: linear-gradient(45deg, #ffd700, #ff6b9d, #ffd700);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientText 3s linear infinite;
+}
+
+@keyframes gradientText {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.glow {
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+
+    50% {
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(255, 107, 157, 0.6);
+    }
+}
+
+/* Sparkles Effect */
+.sparkles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.sparkles::before,
+.sparkles::after {
+    content: '✨';
+    position: absolute;
+    font-size: 1.5rem;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkles::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.sparkles::after {
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.5) rotate(180deg);
+    }
+}
+
+/* Secret Card Back */
+.secret-back {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.5), rgba(138, 43, 226, 0.5));
+    border: 2px solid rgba(255, 215, 0, 0.5);
+}
+
+.proposal-content {
+    text-align: center;
+}
+
+.proposal-message {
+    font-size: 1.3rem;
+    color: white;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-weight: 400;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.emphasis {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.6rem;
+    color: #ffd700;
+    display: block;
+    margin-top: 10px;
+    text-shadow: 0 3px 20px rgba(255, 215, 0, 0.6);
+}
+
+.big-question {
+    font-size: 2.2rem;
+    color: white;
+    font-weight: 700;
+    text-shadow: 0 4px 25px rgba(255, 215, 0, 0.7);
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* Special Ring Styles */
+.special-ring-title {
+    font-size: 3rem;
+    color: #ffd700;
+    font-weight: 700;
+    text-shadow: 0 4px 30px rgba(255, 215, 0, 0.8);
+    margin-bottom: 10px;
+    font-family: 'Great Vibes', cursive;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.ring-message {
+    font-size: 2rem;
+    color: white;
+    font-weight: 600;
+    text-shadow: 0 3px 20px rgba(255, 215, 0, 0.6);
+    font-family: 'Dancing Script', cursive;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    10%,
+    30% {
+        transform: scale(1.05);
+    }
+
+    20%,
+    40% {
+        transform: scale(0.95);
+    }
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeIn 2s ease;
+}
+
+.footer-text {
+    font-size: 1.1rem;
+    color: white;
+    font-family: 'Dancing Script', cursive;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Particle Canvas */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .header {
+        margin-bottom: 40px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        height: 320px;
+    }
+
+    .card-front,
+    .card-back {
+        padding: 30px 20px;
+    }
+
+    .music-control {
+        width: 50px;
+        height: 50px;
+        top: 15px;
+        right: 15px;
+    }
+
+    .music-control svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .shayari,
+    .quote,
+    .promise,
+    .romantic,
+    .together {
+        font-size: 1rem;
+    }
+
+    .proposal-message {
+        font-size: 1.1rem;
+    }
+
+    .big-question {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        height: 300px;
+    }
+
+    .card-icon {
+        font-size: 3rem;
+    }
+
+    .secret-icon {
+        font-size: 4rem;
+    }
+
+    .card-front h3 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Password Page Styles */
+.password-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.password-box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    min-width: 300px;
+    max-width: 90%;
+    animation: fadeInScale 1s ease;
+    text-align: center;
+}
+
+.lock-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    animation: shimmer 2s ease-in-out infinite;
+}
+
+.password-container h1 {
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.input-group {
+    margin-bottom: 30px;
+}
+
+.password-input {
+    width: 100%;
+    max-width: 250px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    margin: 0 auto;
+    display: block;
+}
+
+.password-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.password-input:focus {
+    outline: none;
+    border-color: rgba(255, 215, 0, 0.6);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.enter-button {
+    width: 100%;
+    max-width: 250px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+    font-family: 'Poppins', sans-serif;
+    margin: 0 auto;
+    display: block;
+}
+
+.enter-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(255, 107, 157, 0.6);
+}
+
+.enter-button:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    color: #ff6b6b;
+    font-size: 0.95rem;
+    margin-top: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.error-message.show {
+    opacity: 1;
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.hint {
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Success Animation */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.success-overlay.show {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+.success-message {
+    text-align: center;
+    color: white;
+}
+
+.success-icon {
+    font-size: 6rem;
+    margin-bottom: 20px;
+    animation: successPop 0.6s ease;
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.success-text {
+    font-size: 2rem;
+    font-family: 'Great Vibes', cursive;
+    animation: fadeIn 0.8s ease 0.3s both;
+}
+
+@media (max-width: 500px) {
+    .password-box {
+        min-width: auto;
+        width: 90%;
+        padding: 30px 20px;
+    }
+
+    .password-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .lock-icon {
+        font-size: 3rem;
+    }
+
+    .password-input,
+    .enter-button {
+        font-size: 0.9rem;
+        padding: 12px 15px;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+}
